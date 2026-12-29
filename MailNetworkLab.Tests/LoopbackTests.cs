@@ -149,7 +149,7 @@ public sealed class LoopbackTests
                         [(port + 40, routes[0]), (port + 41, routes[2])], ct);
                     return new Rig(temp.FullName, port, server, writer);
                 }
-                catch (SocketException ex) when (ex.SocketErrorCode == SocketError.AddressAlreadyInUse)
+                catch (SocketException ex) when (ex.SocketErrorCode is SocketError.AddressAlreadyInUse or SocketError.AccessDenied)
                 {
                     writer.Dispose();
                 }
