@@ -1,0 +1,10 @@
+{
+  "EmailPinger": {
+    "Servers": [
+      { "Country": "ZZ", "Provider": "Lab A→B impaired", "Host": "127.0.0.1", "Port": 25250, "Protocol": "Smtp", "Tls": "None" },
+      { "Country": "ZZ", "Provider": "Lab A→B clean", "Host": "127.0.0.1", "Port": 25270, "Protocol": "Smtp", "Tls": "None" },
+      { "Country": "ZZ", "Provider": "Lab B→A impaired", "Host": "127.0.0.1", "Port": 25260, "Protocol": "Smtp", "Tls": "None" },
+      { "Country": "ZZ", "Provider": "Lab B→A clean", "Host": "127.0.0.1", "Port": 25280, "Protocol": "Smtp", "Tls": "None" }
+    ]
+  }
+}

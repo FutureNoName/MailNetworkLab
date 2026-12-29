@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MailNetworkLab/MailNetworkLab.csproj" />
+  <Project Path="MailNetworkLab.Tests/MailNetworkLab.Tests.csproj" />
+</Solution>

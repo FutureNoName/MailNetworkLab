@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "rules": [
+    { "id": "send-cut", "kind": "blackhole", "route": "ab", "service": "smtpTls", "enabled": false },
+    { "id": "receive-cut", "kind": "blackhole", "route": "ab", "service": "imapTls", "enabled": false },
+    { "id": "all-cut", "kind": "blackhole", "route": "ab", "enabled": false },
+    { "id": "all-reset", "kind": "reset", "route": "ab", "enabled": false },
+    { "id": "flaky", "kind": "intermittent", "route": "ab", "value": 2, "enabled": false },
+    { "id": "slow-start", "kind": "delay", "route": "ab", "value": 3000, "enabled": false },
+    { "id": "slow-rate", "kind": "throttle", "route": "ab", "value": 2048, "enabled": false },
+    { "id": "name-fail", "kind": "dnsNxdomain", "route": "ab", "enabled": false }
+  ]
+}

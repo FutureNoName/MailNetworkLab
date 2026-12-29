@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet restore
+      - run: dotnet build --no-restore -c Release
+      - run: dotnet test --no-build -c Release
+      - name: Linux packet smoke
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if unshare -Urn sh -c 'ip link set lo up && ip link add probe0 type veth peer name probe1'; then
+            bash scripts/smoke-packet.sh
+          else
+            echo "::notice::Runner does not permit private user/network namespaces; see the README for local packet validation."
+          fi

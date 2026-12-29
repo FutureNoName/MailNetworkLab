@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="2.0.15" />
+    <PackageReference Include="Spectre.Console" Version="0.57.2" />
+    <PackageReference Include="MailKit" Version="5.0.0" />
+    <PackageReference Include="DnsClient" Version="1.8.0" />
+    <InternalsVisibleTo Include="MailNetworkLab.Tests" />
+  </ItemGroup>
+</Project>

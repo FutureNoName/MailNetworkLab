@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "rules": [
+    { "id": "outbound-delay", "kind": "packetDelay", "route": "ab", "value": 80, "enabled": false },
+    { "id": "outbound-loss", "kind": "packetLoss", "route": "ab", "value": 2, "enabled": false },
+    { "id": "return-rate", "kind": "packetRate", "route": "ba", "value": 128, "enabled": false },
+    { "id": "quiet-smtp", "kind": "synDrop", "route": "ab", "service": "smtp", "enabled": false },
+    { "id": "refuse-smtp", "kind": "synReject", "route": "ab", "service": "smtp", "enabled": false },
+    { "id": "cut-link", "kind": "linkDown", "route": "ab", "enabled": false },
+    { "id": "withdraw-route", "kind": "routeWithdraw", "route": "ab", "enabled": false },
+    { "id": "jitter", "kind": "packetJitter", "route": "ab", "value": 20, "enabled": false },
+    { "id": "ip-drop", "kind": "ipDrop", "route": "ab", "enabled": false },
+    { "id": "icmp-reject", "kind": "icmpReject", "route": "ab", "enabled": false },
+    { "id": "udp-dns-drop", "kind": "udpDrop", "route": "ab", "service": "dns", "enabled": false },
+    { "id": "name-filter", "kind": "tlsName", "route": "ba", "enabled": false },
+    { "id": "dns-redirect", "kind": "dnsRedirect", "route": "ba", "enabled": false }
+  ]
+}

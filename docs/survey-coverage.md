@@ -1,0 +1,20 @@
+# Survey coverage: what is reproduced and what is not
+
+Source: Wendzel, Volpert, Zillien, Lenz, Rünz and Caviglione, [A survey of internet censorship and its measurement: Methodology, trends, and challenges](https://doi.org/10.1016/j.cose.2025.104732), Computers & Security. Sections below refer to the published version. Coverage is of controlled local symptoms, not implementation or attribution of any national policy.
+
+| Survey section | Local scenario | Evidence and limits |
+|---|---|---|
+| 5.1 IPv4/IPv6, ICMP and QoS | Private IPv4 drop or ICMP host-unreachable; packet delay, jitter, loss and rate limits | Packet mode only. Socket errors and timing are observable; alternate ICMP codes, IPv6 and ICMP redirects are not modeled. No ability to locate a real filtering device. |
+| 5.2 Routing | Remove and restore a test endpoint’s static route to a private test prefix, or cut the whole test link | Demonstrates loss of reachability and recovery. No BGP peers, global route announcements, AS convergence, prefix hijacking, or rerouting through a surveillance network. The mail analyzer cannot identify BGP from a failed socket. |
+| 5.3 UDP, TCP and QUIC | Silent SYN drop, explicit reject, accepted TCP reset or orderly FIN, byte-count stall, fixture UDP DNS drop | The latter is a generic UDP-loss case, not a QUIC handshake or protocol detector. The TCP reset/FIN fixtures do not inject forged packets into existing connections. |
+| 5.4 DNS | NXDOMAIN, successful empty answer, answer substitution and no response for `blocked.test` | The explicit lab resolver makes these reproducible without host resolver changes. It does not race legitimate DNS responses, poison caches or implement a recursive/DoH/DoT/DNSSEC resolver. |
+| 5.5 HTTP/web content | HTTP 451 and a redirect to a local notice | Use the HTTP fixture and `MailNetworkLab compare --service http`; the EmailPinger analyzer does not test HTTP. No transparent proxies, web tracking, content forgery, or exploitation. |
+| 5.6 Application protocols/platforms | Fixed synthetic SMTP DATA marker, explicit rejection, acceptance with no inbox receipt, and stream throttling | Use `send` and the inbox journal, not the reachability pinger, to tell SMTP acceptance from actual fixture receipt. No accounts, real message moderation, replacement apps, or analysis of encrypted message contents. |
+| 5.7 TLS | Local hostname-selective failure, handshake stall, unexpected or expired certificate, missing STARTTLS offer, TLS 1.2-only endpoint policy | Reproduces client-observable symptoms. Does not strip a real connection’s TLS, intercept third-party traffic, implement ECH filtering or prove SNI interference from a single failed handshake. |
+| 5.8 Multi-stage and residual effects | A fixed SMTP marker can trigger a time-limited hold on subsequent sessions when two rules are stacked | Models state and recovery only. No probing of external hosts, DPI fingerprint reproduction, Tor/VPN classification, or real secondary infrastructure. |
+| 5.9 Limits | Compare broad and selective effects, and observe which services they disrupt | The lab illustrates collateral impact on the local fixtures, not the survey’s operational limits at network scale. |
+| 7 Circumvention tools | No Tor, VPN, I2P or Psiphon backend | Testing those protocols would require dedicated private fixtures and is outside this mail lab. |
+
+The independent EmailPinger command follows the measurement distinction in §6: DNS answers, TCP reachability and application or TLS behavior are separate observations. It uses a matched control and repeated samples where possible. It does not collect AS paths, compare international vantage points, or attribute a symptom to a censor.
+
+Use the portable examples for baseline, TLS and application behavior. Use `examples/packet.json` inside a Linux lab for the literal network-layer effects. Test one rule first, then stack rules to see which earlier failure masks later ones. Keep a clean control available, and inspect the fixture journals after the run to verify which configured effect actually occurred.

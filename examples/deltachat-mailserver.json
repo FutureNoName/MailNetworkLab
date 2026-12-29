@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "rules": [
+    { "id": "a-send-cut", "kind": "blackhole", "route": "ab", "service": "smtpTls", "enabled": false },
+    { "id": "a-send-reset", "kind": "reset", "route": "ab", "service": "smtpTls", "enabled": false },
+    { "id": "a-send-slow", "kind": "delay", "route": "ab", "service": "smtpTls", "value": 5000, "enabled": false },
+    { "id": "a-send-throttle", "kind": "throttle", "route": "ab", "service": "smtpTls", "value": 512, "enabled": false },
+    { "id": "a-receive-cut", "kind": "blackhole", "route": "ab", "service": "imapTls", "enabled": false },
+    { "id": "a-flaky", "kind": "intermittent", "route": "ab", "service": "smtpTls", "value": 2, "enabled": false },
+    { "id": "relay-ab-cut", "kind": "blackhole", "route": "ab", "service": "smtp", "enabled": false },
+    { "id": "relay-ab-reset", "kind": "reset", "route": "ab", "service": "smtp", "enabled": false },
+    { "id": "relay-ab-slow", "kind": "delay", "route": "ab", "service": "smtp", "value": 8000, "enabled": false },
+    { "id": "relay-ba-cut", "kind": "blackhole", "route": "ba", "service": "smtp", "enabled": false },
+    { "id": "b-receive-cut", "kind": "blackhole", "route": "ba", "service": "imapTls", "enabled": false },
+    { "id": "a-shutdown", "kind": "blackhole", "route": "ab", "enabled": false },
+    { "id": "a-tcp-drop", "kind": "synDrop", "route": "ab", "service": "smtpTls", "enabled": false },
+    { "id": "a-tcp-reject", "kind": "synReject", "route": "ab", "service": "smtpTls", "enabled": false },
+    { "id": "a-tls-reset", "kind": "tlsReset", "route": "ab", "service": "smtpTls", "enabled": false },
+    { "id": "a-tls-stall", "kind": "tlsStall", "route": "ab", "service": "smtpTls", "enabled": false }
+  ]
+}

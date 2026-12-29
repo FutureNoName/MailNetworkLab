@@ -1,0 +1,39 @@
+# MailNetworkLab Postfix: two synthetic providers on loopback. Not an internet mail server.
+compatibility_level = 3.6
+myhostname = mail.lab
+mydomain = lab
+myorigin = $myhostname
+inet_interfaces = loopback-only
+inet_protocols = ipv4
+mydestination =
+mynetworks = 127.0.0.0/8
+relayhost =
+smtputf8_enable = no
+
+virtual_mailbox_domains = ru.lab fr.lab
+virtual_transport = lmtp:unix:private/mnl-lmtp
+
+# Mail between providers goes through MailNetworkLab forward links instead of DNS/MX:
+# fr.lab via 127.0.0.1:2601 (route A → B), ru.lab via 127.0.0.1:2602 (route B → A).
+transport_maps = hash:/etc/postfix/transport
+smtp_tls_security_level = none
+smtp_connect_timeout = 10s
+smtp_helo_timeout = 30s
+smtp_dns_support_level = disabled
+smtp_host_lookup = native
+
+# Short retry times so deferred mail becomes visible within a test run (Postfix defaults: minutes).
+queue_run_delay = 10s
+minimal_backoff_time = 10s
+maximal_backoff_time = 60s
+maximal_queue_lifetime = 1h
+bounce_queue_lifetime = 1h
+
+smtpd_tls_cert_file = /etc/mnl/lab.crt
+smtpd_tls_key_file = /etc/mnl/lab.key
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/mnl-auth
+message_size_limit = 52428800
+
+# Own log file, also where no syslog/journald runs (containers, WSL without systemd).
+maillog_file = /var/log/mnl/postfix.log

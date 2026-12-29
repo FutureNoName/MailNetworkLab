@@ -1,0 +1,41 @@
+# Local editor settings, kept on this machine only
+.editorconfig
+
+# Lab runtime data: state, logs, captures, generated certificates
+run/
+*.jsonl
+*.log
+
+# Network captures
+*.pcap
+*.pcapng
+
+# Certificates and private keys
+*.pem
+*.pfx
+*.p12
+*.key
+
+# Build output
+bin/
+obj/
+artifacts/
+publish/
+
+# Test results and coverage
+TestResults/
+*.trx
+*.coverage
+coverage*.xml
+
+# Editor and IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

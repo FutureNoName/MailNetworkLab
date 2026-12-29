@@ -1,0 +1,18 @@
+
+# --- MailNetworkLab ---
+# Client submission with implicit TLS (Delta Chat "SSL" on 465). Only authenticated users may send.
+127.0.0.1:465 inet n - y - - smtpd
+  -o syslog_name=mnl/submissions
+  -o smtpd_tls_wrappermode=yes
+  -o smtpd_tls_security_level=encrypt
+  -o smtpd_sasl_auth_enable=yes
+  -o smtpd_client_restrictions=permit_sasl_authenticated,reject
+  -o smtpd_recipient_restrictions=permit_sasl_authenticated,reject
+  -o smtpd_sender_login_maps=inline:{alice@ru.lab=alice@ru.lab,bob@fr.lab=bob@fr.lab}
+  -o smtpd_sender_restrictions=reject_sender_login_mismatch
+# Inbound side of the receiving provider. Reached only via the lab links; delivers straight to Dovecot,
+# so a message is never routed back into a link.
+127.0.0.1:2525 inet n - y - - smtpd
+  -o syslog_name=mnl/inbound
+  -o content_filter=lmtp:unix:private/mnl-lmtp
+  -o smtpd_recipient_restrictions=permit_mynetworks,reject

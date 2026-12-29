@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "rules": [
+    { "id": "slow-down", "kind": "delay", "route": "ab", "service": "http", "flow": "download", "value": 150 },
+    { "id": "limit-down", "kind": "throttle", "route": "ab", "service": "http", "flow": "download", "value": 8192 },
+    { "id": "stop-body", "kind": "stall", "route": "ab", "service": "http", "flow": "download", "value": 512, "enabled": false },
+    { "id": "name-missing", "kind": "dnsNxdomain", "route": "ab", "enabled": false },
+    { "id": "dns-empty", "kind": "dnsNoData", "route": "ab", "enabled": false },
+    { "id": "dns-redirect", "kind": "dnsRedirect", "route": "ab", "enabled": false },
+    { "id": "dns-no-reply", "kind": "dnsTimeout", "route": "ab", "enabled": false },
+    { "id": "tls-stall", "kind": "tlsStall", "route": "ab", "enabled": false },
+    { "id": "tls-name", "kind": "tlsName", "route": "ab", "enabled": false },
+    { "id": "tls12-only", "kind": "tls12Only", "route": "ab", "enabled": false },
+    { "id": "no-upgrade", "kind": "startTlsUnavailable", "route": "ab", "service": "smtp", "enabled": false },
+    { "id": "cert-changed", "kind": "unexpectedCertificate", "route": "ab", "enabled": false },
+    { "id": "expiry-control", "kind": "expiredCertificate", "route": "ab", "enabled": false },
+    { "id": "mail-cut", "kind": "blackhole", "route": "ab", "service": "smtp", "enabled": false },
+    { "id": "reverse-reset", "kind": "reset", "route": "ba", "service": "smtp", "enabled": false },
+    { "id": "graceful-close", "kind": "gracefulClose", "route": "ab", "service": "smtp", "enabled": false },
+    { "id": "keyword-reject", "kind": "mailKeywordReject", "route": "ab", "service": "smtp", "enabled": false },
+    { "id": "residual-hold", "kind": "residualHold", "route": "ab", "service": "smtp", "value": 5000, "enabled": false },
+    { "id": "accept-discard", "kind": "mailAcceptedDiscard", "route": "ab", "service": "smtp", "enabled": false },
+    { "id": "web-block", "kind": "httpBlock", "route": "ab", "service": "http", "enabled": false },
+    { "id": "web-redirect", "kind": "httpRedirect", "route": "ab", "service": "http", "enabled": false }
+  ],
+  "timeline": [
+    { "atMs": 0, "id": "mail-cut", "enabled": true },
+    { "atMs": 7000, "id": "mail-cut", "enabled": false }
+  ]
+}
